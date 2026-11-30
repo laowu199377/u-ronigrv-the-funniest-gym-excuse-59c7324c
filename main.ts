@@ -18,10 +18,13 @@ const line =
 
 // Guard: refuse to ship a line that fails the sealed gate (1–200 characters,
 // not whitespace-only, single line) instead of submitting a bad entry.
+// Leading or trailing whitespace is also rejected: it adds nothing to the
+// joke and would only make the line look padded to the judge.
 if (
   line.length < 1 ||
   line.length > 200 ||
   line.trim().length === 0 ||
+  line !== line.trim() ||
   line.includes("\n")
 ) {
   throw new Error(`gym excuse line fails the 1..200 gate: ${line.length} chars`);
